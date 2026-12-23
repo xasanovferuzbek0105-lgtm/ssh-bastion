@@ -1,0 +1,23 @@
+services:
+  bastion:
+    build:
+      context: .
+      args:
+        USERNAME: jump
+    command: sh -c "ssh-keygen -A && exec /usr/sbin/sshd -D -e -o AllowUsers=jump -o AllowTcpForwarding=local -o PermitOpen=server:22"
+    ports:
+      - "127.0.0.1:2222:22"
+    networks: [tashqi, ichki]
+
+  server:
+    build:
+      context: .
+      args:
+        USERNAME: admin
+    command: sh -c "ssh-keygen -A && exec /usr/sbin/sshd -D -e -o AllowUsers=admin"
+    networks: [ichki]
+
+networks:
+  tashqi:
+  ichki:
+    internal: true

@@ -1,0 +1,13 @@
+Host bastion
+    HostName 127.0.0.1
+    Port 2222
+    User jump
+    IdentityFile ./lab_key
+    IdentitiesOnly yes
+
+Host server
+    HostName server
+    User admin
+    ProxyJump bastion
+    IdentityFile ./lab_key
+    IdentitiesOnly yes
