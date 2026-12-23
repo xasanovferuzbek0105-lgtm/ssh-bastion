@@ -31,3 +31,5 @@ blok paytida to'g'ri kalit ham o'tmadi: hujumchi bilan bir IP ortidagi
 foydalanuvchi vaqtincha kira olmay qolishi mumkin.
 Blok yechilgach, kirish tiklandi.
 
+
+Qo'shimcha sinov: serverdan internetga ping - Network unreachable (ichki tarmoq izolyatsiyasi ishlaydi).
